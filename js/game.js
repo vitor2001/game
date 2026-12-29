@@ -3,6 +3,9 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 const coupleSprite = new Image(); coupleSprite.src = 'assets/sprites/couple-walk.png';
+// Use o mesmo spritesheet validado também quando parado: o arquivo idle antigo
+// tinha áreas transparentes que faziam o casal desaparecer em alguns aparelhos.
+const coupleIdleSprite = coupleSprite;
 const memoryPhotoIndex = [0,1,2,3,4,5,6,7];
 let memoryViewerOpen=false;
 let animClock=0, walkFrame=0, isWalking=false, facing=1;
@@ -161,23 +164,22 @@ function drawNpcs(){
  npcs.forEach((n,i)=>{let bob=Math.sin(worldTime*2+i)*1.5;ctx.fillStyle='rgba(20,35,30,.22)';ctx.fillRect(n.x-8,n.y+13,18,4);ctx.fillStyle='#293c42';ctx.fillRect(n.x-6,n.y+3+bob,13,12);ctx.fillStyle=n.color;ctx.fillRect(n.x-7,n.y-7+bob,15,12);ctx.fillStyle='#f0c6a3';ctx.fillRect(n.x-5,n.y-17+bob,11,10);ctx.fillStyle='#46352f';ctx.fillRect(n.x-6,n.y-19+bob,13,5);ctx.fillStyle='#fff4d9';ctx.fillRect(n.x+8,n.y-20+bob,9,9);ctx.fillStyle='#536d4a';ctx.font='bold 7px Nunito';ctx.textAlign='center';ctx.fillText(n.name,n.x,n.y-25+bob);ctx.textAlign='left';});
 }
 function drawPlayer(){
- const bob=isWalking?Math.sin(animClock*18)*1.5:Math.sin(animClock*2.4)*1.2;
- const x=Math.round(player.x), y=Math.round(player.y+bob);
- // Sombra macia e os dois protagonistas juntos, em quatro frames de caminhada.
- ctx.fillStyle='rgba(28,35,40,.22)';ctx.beginPath();ctx.ellipse(x,y+3,20,4,0,0,Math.PI*2);ctx.fill();
- const sprite = coupleSprite;
+ // player.y representa o centro de colisão; o ponto de apoio visual fica nos pés.
+ const bob=isWalking?Math.abs(Math.sin(animClock*18))*1.1:0;
+ const x=Math.round(player.x), footY=Math.round(player.y+18+bob);
+ ctx.fillStyle='rgba(28,35,40,.30)';ctx.beginPath();ctx.ellipse(x,player.y+19,19,4,0,0,Math.PI*2);ctx.fill();
+ // O primeiro quadro do spritesheet original é usado no repouso. Assim o casal
+ // nunca troca para uma imagem alternativa que possa sumir por transparência.
+ const sprite=coupleSprite;
  if(sprite && sprite.complete && sprite.naturalWidth){
-   const frames = 4;
-   const fw=sprite.naturalWidth/frames, fh=sprite.naturalHeight;
-   // Keep the original couple artwork and its native aspect ratio.
-   const dh=64, dw=dh*(fw/fh);
+   const frames=4, fw=sprite.naturalWidth/frames, fh=sprite.naturalHeight;
+   const dh=58, dw=dh*(fw/fh), frame=isWalking?walkFrame:0;
    ctx.save();
    if(facing<0){ctx.translate(x*2,0);ctx.scale(-1,1);}
-   ctx.drawImage(sprite,isWalking?walkFrame*fw:0,0,fw,fh,x-dw/2,y-dh+2,dw,dh);
+   ctx.drawImage(sprite,frame*fw,0,fw,fh,x-dw/2,footY-dh,dw,dh);
    ctx.restore();
  }else{
-   // Fallback enquanto o sprite carrega.
-   ctx.fillStyle='#222b3b';ctx.fillRect(x-13,y-25,26,42);ctx.fillStyle='#d69a78';ctx.fillRect(x-10,y-48,20,22);
+   ctx.fillStyle='#222b3b';ctx.fillRect(x-13,player.y-24,26,42);ctx.fillStyle='#d69a78';ctx.fillRect(x-10,player.y-47,20,22);
  }
 }
 function drawObjects(){sceneObjects.forEach((o,i)=>{if(o.got)return;let pulse=Math.sin(Date.now()/220+i)*2;ctx.fillStyle=o.kind==='flower'?'#c9a6e5':'#f3d078';ctx.fillRect(o.x-8,o.y-8+pulse,16,16);ctx.fillStyle='#fff1d6';ctx.fillRect(o.x-3,o.y-3+pulse,6,6);ctx.fillStyle='rgba(30,40,55,.8)';ctx.fillRect(o.x-17,o.y+13,34,11);ctx.font='7px Nunito';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('✦',o.x,o.y+21);ctx.textAlign='left';});}
@@ -209,10 +211,15 @@ Obrigado por ser minha companhia, minha parceira e por construir essa história 
 Eu amo você.
 
 Com todo meu carinho, Vitor. ♡`;$('next-chapter-button').textContent='Fechar carta ♡';chapterPanel.classList.remove('hidden');save();}
-$('next-chapter-button').addEventListener('click',()=>{chapterPanel.classList.add('hidden');});
+$('next-chapter-button').addEventListener('click',()=>{chapterPanel.classList.add('hidden');gameScreen.classList.add('hidden');$('end-screen').classList.remove('hidden');localStorage.setItem('nossaViagemFinished','1');});
 function loop(t){let dt=Math.min((t-lastTime)/1000||0,.04);lastTime=t;update(dt);draw();requestAnimationFrame(loop);}
-function bindMove(btn,dir){const down=e=>{e.preventDefault();moving[dir]=true;btn.setPointerCapture?.(e.pointerId);};const up=e=>{moving[dir]=false;};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up);}
-document.querySelectorAll('.move-button').forEach(b=>bindMove(b,b.dataset.dir));
+// Joystick analógico: movimento contínuo, diagonais e zona morta central.
+const joystick=$('joystick'), joystickKnob=$('joystick-knob');let joystickPointer=null;
+function resetJoystick(){joystickPointer=null;moving={up:false,down:false,left:false,right:false};joystickKnob.style.transform='translate(-50%,-50%)';}
+function updateJoystick(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=Math.min(r.width,r.height)*.34,dist=Math.hypot(dx,dy);if(dist>max){dx=dx/dist*max;dy=dy/dist*max;}joystickKnob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;const nx=dx/max,ny=dy/max,dead=.22;moving.left=nx< -dead;moving.right=nx>dead;moving.up=ny< -dead;moving.down=ny>dead;}
+joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);updateJoystick(e);});
+joystick.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer){e.preventDefault();updateJoystick(e);}});
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,e=>{if(e.pointerId===joystickPointer)resetJoystick();}));
 $('action-button').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 $('pause-button').addEventListener('click',()=>{paused=true;pausePanel.classList.remove('hidden');});
 $('music-button').addEventListener('click',toggleMusic);
@@ -220,9 +227,10 @@ $('gallery-button').addEventListener('click',openGallery);
 $('gallery-close').addEventListener('click',closeGallery);
 $('memory-photo-close').addEventListener('click',closeMemoryPhoto);
 $('resume-button').addEventListener('click',()=>{paused=false;pausePanel.classList.add('hidden');});
-$('restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');paused=false;pausePanel.classList.add('hidden');setChapter(0);});
+$('restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');localStorage.removeItem('nossaViagemFinished');paused=false;pausePanel.classList.add('hidden');setChapter(0);});
+$('end-restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');localStorage.removeItem('nossaViagemFinished');window.location.reload();});
 $('start-button').addEventListener('click',()=>{startScreen.classList.add('hidden');gameScreen.classList.remove('hidden');setChapter(chapter,false);});
 window.addEventListener('keydown',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){moving[map[e.key]]=true;e.preventDefault();}if(e.key==='Escape'&&memoryViewerOpen)closeMemoryPhoto();else if(e.key===' '||e.key==='Enter')interact();});
 window.addEventListener('keyup',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])moving[map[e.key]]=false;});
-load();$('chapter-title').textContent=chapters[chapter].title;requestAnimationFrame(loop);
+load();$('chapter-title').textContent=chapters[chapter].title;if(localStorage.getItem('nossaViagemFinished')==='1'){$('start-screen').classList.add('hidden');$('end-screen').classList.remove('hidden');}requestAnimationFrame(loop);
 })();

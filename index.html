@@ -52,15 +52,12 @@
           <div class="big-heart">♥</div>
           <h2 id="chapter-panel-title">Capítulo concluído!</h2>
           <p id="chapter-panel-text"></p>
-          <button id="next-chapter-button" class="primary-button">Guardar com carinho ♡</button>
+          <button id="next-chapter-button" class="primary-button">Encerrar aventura ♡</button>
         </div>
       </div>
       <footer class="controls">
-        <div class="dpad" aria-label="Controles de movimento">
-          <button class="move-button up" data-dir="up" aria-label="Cima">▲</button>
-          <button class="move-button left" data-dir="left" aria-label="Esquerda">◀</button>
-          <button class="move-button down" data-dir="down" aria-label="Baixo">▼</button>
-          <button class="move-button right" data-dir="right" aria-label="Direita">▶</button>
+        <div id="joystick" class="joystick" role="application" aria-label="Joystick de movimento">
+          <div class="joystick-ring"><div id="joystick-knob" class="joystick-knob"></div></div>
         </div>
         <div class="control-hint">Explore o mapa<br>e converse com todos!</div>
         <button id="action-button" class="action-button"><span>✦</span><small>AGIR</small></button>
@@ -72,6 +69,16 @@
         <div id="photo-grid" class="photo-grid"></div>
       </div>
       <div class="mobile-tip">Dica: toque nos objetos ou aproxime-se e aperte AGIR.</div>
+    </section>
+    <section id="end-screen" class="screen end-screen hidden">
+      <div class="end-card">
+        <div class="pixel-heart">♥</div>
+        <p class="eyebrow">FIM DA AVENTURA</p>
+        <h1>Continua<br><span>na vida real</span></h1>
+        <p class="end-message">As 12 memórias foram recuperadas. A carta foi entregue. Mas a nossa história continua sendo escrita, um dia de cada vez. ♡</p>
+        <div class="end-stamp">VITOR + LARI<br>PARA SEMPRE EM CONSTRUÇÃO</div>
+        <button id="end-restart-button" class="primary-button">Jogar novamente ♡</button>
+      </div>
     </section>
   </main>
   <script src="js/game.js"></script>
