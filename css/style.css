@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800;900&display=swap');
+:root{--ink:#192337;--cream:#fff4df;--pink:#f4a8b8;--coral:#ee7e83;--gold:#f3c879;--mint:#9cc9ad}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#121b2b;color:var(--cream);font-family:Nunito,system-ui,sans-serif;touch-action:none}
+button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app{height:100dvh;min-height:520px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#33415b 0,#172337 60%,#101827 100%);padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+.screen{width:min(100%,430px);height:min(100%,900px);position:relative}
+.hidden{display:none!important}
+.start-screen{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.start-card{position:relative;z-index:1;width:100%;max-width:390px;text-align:center;padding:30px 22px 22px;background:linear-gradient(160deg,rgba(38,53,76,.96),rgba(25,35,55,.98));border:3px solid #67738a;box-shadow:8px 8px 0 #0c1422;border-radius:8px;overflow:hidden}
+.eyebrow,.hud-kicker,.chapter-stamp{font:9px 'Press Start 2P',monospace;letter-spacing:1px;color:var(--gold)}
+h1{font:clamp(34px,10vw,48px)/1.25 'Press Start 2P',monospace;margin:18px 0 10px;color:#fff0d5;text-shadow:4px 4px #a95d70}
+h1 span{color:#f4a8b8}.subtitle{font-weight:800;color:#d8dce8;margin:0 0 12px}.pixel-heart{color:#f47e91;font-size:24px;animation:beat 1.1s infinite}.tiny-note{font-size:11px;color:#aeb8c9;margin:16px 0 0}
+.start-art{height:190px;position:relative;margin:12px -22px 16px;overflow:hidden;background:linear-gradient(#8dc0d1 0 58%,#e8b77d 58%);image-rendering:pixelated}
+.mountain{position:absolute;bottom:42px;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:125px solid #526b80}
+.mountain-back{left:-42px;bottom:48px;border-bottom-color:#74899a;transform:scale(.85)}
+.mountain-front{right:-50px;border-bottom-color:#425b72}
+.start-art:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:50px;background:repeating-linear-gradient(90deg,#6b906c 0 18px,#587c60 18px 36px)}
+.cabin{position:absolute;right:35px;bottom:38px;font-size:55px;color:#f5d3a1;text-shadow:4px 4px #805d4d}
+.tiny-couple{position:absolute;left:45%;bottom:28px;z-index:2;width:44px;height:55px}
+.tiny-couple:before,.tiny-couple:after{content:"";position:absolute;bottom:0;width:17px;height:34px;background:#263246;border:3px solid #172337}
+.tiny-couple:before{left:0}.tiny-couple:after{right:0;background:#a44e69}
+.tiny-couple i,.tiny-couple b{position:absolute;top:0;width:17px;height:17px;border-radius:50%;background:#d99b76;border:3px solid #382b32;z-index:2}.tiny-couple i{left:0}.tiny-couple b{right:0}
+.primary-button{background:var(--pink);color:#382b3c;padding:15px 18px;border:3px solid #ffe0df;box-shadow:4px 4px 0 #9d5a70;border-radius:5px;font-weight:900;width:100%;font-size:15px}
+.primary-button:active,.action-button:active,.move-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #9d5a70}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#f8dba4 1px,transparent 1px),radial-gradient(#d9e9f0 1px,transparent 1px);background-size:43px 43px,71px 71px;background-position:0 0,20px 25px;opacity:.3}
+.game-screen{display:flex;flex-direction:column;gap:8px;max-height:900px}
+.hud{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#26364c;border:2px solid #596b83;border-radius:6px;box-shadow:3px 3px #0c1422}
+.hud-kicker{display:block;font-size:7px;margin-bottom:5px}.hud strong{font-size:14px}.hud-right{display:flex;align-items:center;gap:10px;font-weight:900;color:#ffd5df}
+.icon-button{background:#3c4c65;color:#fff;border:2px solid #8391a6;border-radius:5px;width:34px;height:34px;font-weight:900;font-size:18px}
+.game-frame{position:relative;flex:1;min-height:0;border:3px solid #66768a;border-radius:6px;overflow:hidden;background:#8cb5a0;box-shadow:4px 4px #0c1422}
+canvas{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;touch-action:none}
+.controls{height:122px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:10px}
+.dpad{width:116px;height:108px;position:relative;flex:none}
+.move-button{position:absolute;width:38px;height:34px;background:#35465f;color:#f8e8d3;border:2px solid #8190a6;box-shadow:3px 3px #0b1421;border-radius:5px;font-size:14px}
+.move-button.up{left:39px;top:0}.move-button.down{left:39px;bottom:0}.move-button.left{left:0;top:37px}.move-button.right{right:0;top:37px}
+.control-hint{font-size:10px;line-height:1.5;text-align:center;color:#c4ccda;font-weight:800}
+.action-button{width:72px;height:72px;flex:none;border-radius:50%;background:#f3a2b4;border:4px solid #ffe4df;color:#3c2b3a;box-shadow:4px 4px #8c5067;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.action-button span{font-size:25px}.action-button small{font-size:9px;letter-spacing:1px}
+.mobile-tip{text-align:center;color:#aeb8c9;font-size:10px;padding-bottom:2px}
+.dialogue{position:absolute;left:8px;right:8px;bottom:9px;background:#1b2437;border:3px solid #f4d6bd;box-shadow:4px 4px #0d1421;padding:12px 13px 10px;z-index:5;min-height:116px}
+.dialogue-name{font:9px 'Press Start 2P',monospace;color:#f5b1bf;margin-bottom:9px}.dialogue p{font-size:14px;line-height:1.4;margin:0 0 10px;color:#fff2df;font-weight:700}.dialogue-next{display:block;margin-left:auto;background:transparent;color:#f5c77c;font-weight:900}
+.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;background:#1b2437;border:2px solid #f5c77c;color:#fff0d5;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+.pause-panel,.chapter-panel{position:absolute;inset:0;z-index:8;background:rgba(18,27,43,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}
+.pause-panel h2,.chapter-panel h2{font:15px 'Press Start 2P',monospace;line-height:1.7;color:#f7c5ce}.pause-panel p,.chapter-panel p{line-height:1.5;color:#e1e5ed;font-weight:700;font-size:14px;margin:8px 0 22px}.text-button{margin-top:16px;background:transparent;color:#d7dcea;text-decoration:underline;font-weight:800}
+.chapter-panel{background:rgba(24,35,54,.96)}.chapter-stamp{font-size:8px}.big-heart{font-size:56px;color:#f18fa5;text-shadow:4px 4px #8e4c69;margin:18px 0}
+@keyframes beat{50%{transform:scale(1.2)}}
+@media(min-width:600px){#app{padding:18px}.screen{height:min(94dvh,850px)}}
+@media(max-height:650px){.controls{height:100px}.dpad{transform:scale(.85);transform-origin:left center}.action-button{width:62px;height:62px}.mobile-tip{font-size:9px}}
+
+.hud-right{gap:7px}.icon-button.music-on{background:#9c6b87;color:#fff0dc;border-color:#f3b8c7}
+
+/* Acabamento da versão presenteável */
+.title-couple{position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);height:168px;width:auto;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 rgba(35,42,50,.28));animation:couple-float 2.4s ease-in-out infinite}
+@keyframes couple-float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+.start-card{border-color:#8290a3;box-shadow:6px 6px 0 #0c1422,0 0 32px rgba(245,190,191,.08)}
+.primary-button{transition:transform .12s ease,filter .12s ease;letter-spacing:.2px}
+.primary-button:hover{filter:brightness(1.06)}
+.game-frame{background:#9fc2a5}
+.icon-button{transition:background .15s ease,transform .15s ease}
+.icon-button:active{transform:scale(.94)}
+.move-button,.action-button{user-select:none;touch-action:none}
+.dialogue{border-radius:8px;border-color:#f3d5bd;background:linear-gradient(145deg,#222d43,#151f32)}
+.toast{border-radius:999px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.mobile-tip{letter-spacing:.1px}
+@media(max-width:380px){.hud strong{font-size:12px}.hud{padding:6px 8px}.controls{padding:0 6px}.dpad{transform:scale(.9);transform-origin:left center}.control-hint{font-size:9px}.action-button{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* Redesign RPG top-down: mapa 3:2, tiles e moldura de portátil clássico */
+.screen{width:min(100%,620px)}
+.game-screen{gap:7px;justify-content:center}
+.game-frame{flex:0 0 auto;width:100%;aspect-ratio:3/2;min-height:0;border:4px solid #d9c9a2;border-radius:3px;box-shadow:inset 0 0 0 2px #5b7154,5px 5px 0 #101b27;background:#6fa968}
+canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.hud{border-radius:3px;background:#e9dfbf;color:#344b3b;border:3px solid #5b7154;box-shadow:3px 3px 0 #253b2c}
+.hud-kicker{color:#718451}
+.hud strong{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;color:#344b3b}
+.hud-right{color:#9a5266}
+.icon-button{background:#d1c59f;color:#344b3b;border:2px solid #71845b;border-radius:3px;box-shadow:2px 2px #344b3b}
+.icon-button.music-on{background:#a8c68c;color:#294631;border-color:#526f4c}
+.controls{height:112px}
+.move-button{background:#d9d0b0;color:#3e573e;border:2px solid #72845c;box-shadow:2px 2px #344b3b;border-radius:3px}
+.action-button{background:#e8d8a7;border:4px solid #71845b;color:#3d563e;box-shadow:3px 3px #344b3b;border-radius:5px}
+.dialogue{left:8px;right:8px;bottom:8px;background:#f1ead0;border:4px solid #586e50;box-shadow:3px 3px #273b2c;border-radius:2px;min-height:104px;padding:10px 12px}
+.dialogue-name{color:#9d526a;font-family:'Press Start 2P',monospace;font-size:8px}
+.dialogue p{color:#344b3b;font-size:13px}
+.dialogue-next{color:#55784d}
+.toast{background:#f1ead0;border:3px solid #586e50;color:#344b3b;border-radius:2px}
+.pause-panel,.chapter-panel{background:rgba(37,57,42,.94)}
+.pause-panel h2,.chapter-panel h2{color:#f2d99f}
+.primary-button{background:#e6d49c;color:#344b3b;border:3px solid #71845b;box-shadow:3px 3px #344b3b;border-radius:3px}
+.mobile-tip{color:#d2d9bc}
+.control-hint{color:#e2e4c8}
+@media(max-height:700px){.game-frame{max-height:min(52dvh,390px)}.controls{height:96px}.dpad{transform:scale(.82);transform-origin:left center}.action-button{width:62px;height:62px}}
+
+/* Mundo único contínuo: mapa amplo e HUD discreto */
+.game-frame{aspect-ratio:3/2;max-height:min(58dvh,440px);border:5px solid #d6c69e;box-shadow:inset 0 0 0 2px #526c50,6px 6px 0 #17251c}
+.hud{background:#e9dfbf}
+#chapter-title{font-size:10px}
+.dialogue{min-height:110px}
+
+/* Álbum real da viagem */
+.gallery-panel{position:absolute;inset:5px;z-index:12;background:#f1ead0;border:4px solid #586e50;box-shadow:4px 4px #273b2c;padding:12px;display:flex;flex-direction:column;color:#344b3b;overflow:hidden}
+.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gallery-kicker{font:8px 'Press Start 2P',monospace;color:#9d526a;letter-spacing:1px}
+.gallery-head h2{font:12px 'Press Start 2P',monospace;line-height:1.6;margin:8px 0 0;color:#344b3b}
+.gallery-intro{font-size:11px;font-weight:700;margin:7px 0 10px;color:#657653}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow-y:auto;padding:2px 3px 12px;overscroll-behavior:contain}
+.photo-card{background:#fff9e8;border:2px solid #b4b58a;box-shadow:2px 2px #9a9a72;min-width:0}
+.photo-card img{display:block;width:100%;height:112px;object-fit:cover;image-rendering:auto;background:#d8d0b5}
+.photo-copy{padding:7px}
+.photo-copy strong{display:block;font-size:10px;color:#9d526a}
+.photo-copy p{font-size:9px;line-height:1.35;margin:4px 0 0;color:#465b43}
+@media(max-width:380px){.photo-card img{height:92px}.gallery-panel{padding:9px}.gallery-head h2{font-size:10px}}
+.photo-grid{touch-action:pan-y}
+
+/* Objetivo persistente da aventura */
+.memory-objective{position:absolute;z-index:3;top:9px;left:9px;display:flex;flex-direction:column;gap:4px;padding:7px 9px;background:rgba(241,234,208,.96);border:3px solid #586e50;box-shadow:2px 2px #273b2c;color:#344b3b;pointer-events:none;min-width:128px}
+.memory-objective span{font:7px 'Press Start 2P',monospace;letter-spacing:.5px;color:#9d526a}
+.memory-objective strong{font:800 11px Nunito, sans-serif}
+.memory-objective b{font:10px 'Press Start 2P',monospace;color:#55784d;margin-left:4px}
+.chapter-panel p{white-space:pre-line;max-height:58%;overflow-y:auto;overscroll-behavior:contain;padding:0 3px;touch-action:pan-y}
+.chapter-panel h2{font-size:12px;line-height:1.7}
+
+/* Correções de proporção e visual das memórias */
+.title-couple{position:absolute;z-index:2;left:50%;bottom:18px;width:100px;height:88px;transform:translateX(-50%);background:linear-gradient(180deg,transparent 0 18%,#26364c 18% 75%,transparent 75%);border-radius:40% 40% 0 0;image-rendering:pixelated}
+.title-couple:before,.title-couple:after{content:"";position:absolute;top:-10px;width:28px;height:28px;border:4px solid #392d35;border-radius:45%;background:#d99b76;box-shadow:0 27px 0 3px #26364c}
+.title-couple:before{left:15px}.title-couple:after{right:15px;background:#d99b76;box-shadow:0 27px 0 3px #a44e69}
+.memory-photo-panel{position:absolute;inset:8px;z-index:15;background:#f1ead0;border:4px solid #586e50;box-shadow:4px 4px #273b2c;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#344b3b}
+.memory-photo-panel .icon-button{align-self:flex-end;flex:none;margin-bottom:6px}.memory-photo-panel img{display:block;max-width:100%;width:auto;height:auto;max-height:65%;object-fit:contain;border:3px solid #b4b58a;background:#d8d0b5}.memory-photo-copy{text-align:center;max-width:95%;padding:10px 6px}.memory-photo-copy strong{font-size:15px}.memory-photo-copy p{font-size:12px;line-height:1.4;margin:6px 0 0}

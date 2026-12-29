@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#192337">
+  <meta name="description" content="Uma aventura de quatro dias, infinitas lembranças.">
+  <title>Nossa Viagem ♡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="start-screen" class="screen start-screen">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="start-card">
+        <div class="pixel-heart">♥</div>
+        <p class="eyebrow">UMA AVENTURA DE DOIS</p>
+        <h1>Nossa<br><span>Viagem</span></h1>
+        <p class="subtitle">4 dias, infinitas lembranças.</p>
+        <div class="start-art" aria-hidden="true">
+          <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="title-couple" aria-hidden="true"></div>
+          <div class="cabin">▥</div>
+        </div>
+        <button id="start-button" class="primary-button">Começar aventura <span>♡</span></button>
+        <p class="tiny-note">Feito com carinho, para jogar juntinho.</p>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="hud">
+        <div><span class="hud-kicker">AVENTURA</span><strong id="chapter-title">A missão começa</strong></div>
+        <div class="hud-right"><span id="collect-count">♡ 0/12</span><button id="gallery-button" class="icon-button" aria-label="Abrir álbum de fotos">▧</button><button id="music-button" class="icon-button" aria-label="Ligar música">♫</button><button id="pause-button" class="icon-button" aria-label="Pausar">Ⅱ</button></div>
+      </header>
+      <div class="game-frame">
+        <canvas id="game" width="480" height="320" aria-label="Jogo Nossa Viagem"></canvas>
+        <div id="memory-objective" class="memory-objective"><span>OBJETIVO</span><strong>Memórias <b id="objective-count">0/12</b></strong></div>
+        <div id="toast" class="toast hidden"></div>
+        <div id="dialogue" class="dialogue hidden">
+          <div class="dialogue-name" id="dialogue-name">Vitor</div>
+          <p id="dialogue-text"></p>
+          <button id="dialogue-next" class="dialogue-next">Continuar ▸</button>
+        </div>
+        <div id="pause-panel" class="pause-panel hidden">
+          <h2>Uma pausinha ♡</h2>
+          <p>A aventura de vocês fica salva neste aparelho.</p>
+          <button id="resume-button" class="primary-button">Continuar</button>
+          <button id="restart-button" class="text-button">Recomeçar do início</button>
+        </div>
+        <div id="chapter-panel" class="chapter-panel hidden">
+          <div class="chapter-stamp">MEMÓRIA DESBLOQUEADA</div>
+          <div class="big-heart">♥</div>
+          <h2 id="chapter-panel-title">Capítulo concluído!</h2>
+          <p id="chapter-panel-text"></p>
+          <button id="next-chapter-button" class="primary-button">Guardar com carinho ♡</button>
+        </div>
+      </div>
+      <footer class="controls">
+        <div class="dpad" aria-label="Controles de movimento">
+          <button class="move-button up" data-dir="up" aria-label="Cima">▲</button>
+          <button class="move-button left" data-dir="left" aria-label="Esquerda">◀</button>
+          <button class="move-button down" data-dir="down" aria-label="Baixo">▼</button>
+          <button class="move-button right" data-dir="right" aria-label="Direita">▶</button>
+        </div>
+        <div class="control-hint">Explore o mapa<br>e converse com todos!</div>
+        <button id="action-button" class="action-button"><span>✦</span><small>AGIR</small></button>
+      </footer>
+      <div id="memory-photo-panel" class="memory-photo-panel hidden" aria-label="Memória recuperada"><button id="memory-photo-close" class="icon-button" aria-label="Fechar foto">✕</button><img id="memory-photo" src="" alt="Foto da lembrança"><div class="memory-photo-copy"><strong id="memory-photo-title"></strong><p id="memory-photo-caption"></p></div></div>
+      <div id="gallery-panel" class="gallery-panel hidden" aria-label="Álbum de memórias">
+        <div class="gallery-head"><div><span class="gallery-kicker">NOSSO ÁLBUM</span><h2>Pequenos infinitos ♡</h2></div><button id="gallery-close" class="icon-button" aria-label="Fechar álbum">✕</button></div>
+        <p class="gallery-intro">Alguns lugares passam. Outros ficam com a gente.</p>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+      <div class="mobile-tip">Dica: toque nos objetos ou aproxime-se e aperte AGIR.</div>
+    </section>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
