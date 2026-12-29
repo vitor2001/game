@@ -41,11 +41,11 @@ const chapters = [{
 }];
 let chapter=0, player={x:470,y:420,dir:0}, collected=[], letterReady=false, letterTaken=false, letterPos={x:500,y:560}, activeDialog=null, dialogIndex=0, paused=false, moving={up:false,down:false,left:false,right:false}, lastTime=0, toastTimer=null, sceneObjects=[], nearbyNpc=null, worldTime=0;
 const npcs=[
- {x:150,y:160,name:'Atendente do Assaí',color:'#e1a65e',lines:['Atendente: Casal em modo mercado? Essa lista parece grande!','Vitor: Estamos abastecendo para nossa viagem.','Atendente: Então levem um lanchinho para a estrada também!']},
- {x:790,y:155,name:'Senhor da Cadillac',color:'#9fbdc5',lines:['Senhor: Ah, vocês também gostam de carros clássicos?','Vitor: Esse museu era um sonho antigo meu!','Lari: Eu estava tentando escapar da conversa... mas foi engraçado.']},
+ {x:245,y:205,name:'Atendente do Assaí',color:'#e1a65e',lines:['Atendente: Casal em modo mercado? Essa lista parece grande!','Vitor: Estamos abastecendo para nossa viagem.','Atendente: Então levem um lanchinho para a estrada também!']},
+ {x:675,y:210,name:'Senhor da Cadillac',color:'#9fbdc5',lines:['Senhor: Ah, vocês também gostam de carros clássicos?','Vitor: Esse museu era um sonho antigo meu!','Lari: Eu estava tentando escapar da conversa... mas foi engraçado.']},
  {x:790,y:490,name:'Jardineira',color:'#d8a1d1',lines:['Jardineira: Essas hortênsias ficam lindas nesta época.','Lari: Eu poderia passar o dia inteiro aqui tirando fotos!']},
- {x:430,y:500,name:'Músico do fondue',color:'#d9bd79',lines:['Músico: Uma música para acompanhar esse fondue?','Narrador: O violino, o fondue e aquela noite ficaram guardados na memória.']},
- {x:485,y:320,name:'Guia da viagem',color:'#d78b78',lines:['Guia: O segredo é não ter pressa.','Guia: Às vezes, o melhor destino é estar ao lado de quem a gente ama.']}
+ {x:535,y:580,name:'Músico do fondue',color:'#d9bd79',lines:['Músico: Uma música para acompanhar esse fondue?','Narrador: O violino, o fondue e aquela noite ficaram guardados na memória.']},
+ {x:560,y:300,name:'Guia da viagem',color:'#d78b78',lines:['Guia: O segredo é não ter pressa.','Guia: Às vezes, o melhor destino é estar ao lado de quem a gente ama.']}
 ];
 const palettes={
  market:{sky:'#b7d9d2',ground:'#8eaa79',path:'#d8c18f',accent:'#d78b78'},
@@ -212,6 +212,8 @@ Eu amo você.
 
 Com todo meu carinho, Vitor. ♡`;$('next-chapter-button').textContent='Fechar carta ♡';chapterPanel.classList.remove('hidden');save();}
 $('next-chapter-button').addEventListener('click',()=>{chapterPanel.classList.add('hidden');gameScreen.classList.add('hidden');$('end-screen').classList.remove('hidden');localStorage.setItem('nossaViagemFinished','1');});
+// A tela final é o encerramento da história, mas oferece saída explícita para a capa.
+$('end-home-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemFinished');localStorage.removeItem('nossaViagemSave');$('end-screen').classList.add('hidden');startScreen.classList.remove('hidden');});
 function loop(t){let dt=Math.min((t-lastTime)/1000||0,.04);lastTime=t;update(dt);draw();requestAnimationFrame(loop);}
 // Joystick analógico: movimento contínuo, diagonais e zona morta central.
 const joystick=$('joystick'), joystickKnob=$('joystick-knob');let joystickPointer=null;
@@ -227,9 +229,9 @@ $('gallery-button').addEventListener('click',openGallery);
 $('gallery-close').addEventListener('click',closeGallery);
 $('memory-photo-close').addEventListener('click',closeMemoryPhoto);
 $('resume-button').addEventListener('click',()=>{paused=false;pausePanel.classList.add('hidden');});
-$('restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');localStorage.removeItem('nossaViagemFinished');paused=false;pausePanel.classList.add('hidden');setChapter(0);});
-$('end-restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');localStorage.removeItem('nossaViagemFinished');window.location.reload();});
-$('start-button').addEventListener('click',()=>{startScreen.classList.add('hidden');gameScreen.classList.remove('hidden');setChapter(chapter,false);});
+$('restart-button').addEventListener('click',()=>{localStorage.removeItem('nossaViagemSave');paused=false;pausePanel.classList.add('hidden');setChapter(0);});
+$('start-button').addEventListener('click',()=>{startScreen.classList.add('hidden');$('tutorial-screen').classList.remove('hidden');});
+$('tutorial-start-button').addEventListener('click',()=>{$('tutorial-screen').classList.add('hidden');gameScreen.classList.remove('hidden');setChapter(chapter,false);});
 window.addEventListener('keydown',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){moving[map[e.key]]=true;e.preventDefault();}if(e.key==='Escape'&&memoryViewerOpen)closeMemoryPhoto();else if(e.key===' '||e.key==='Enter')interact();});
 window.addEventListener('keyup',e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key])moving[map[e.key]]=false;});
 load();$('chapter-title').textContent=chapters[chapter].title;if(localStorage.getItem('nossaViagemFinished')==='1'){$('start-screen').classList.add('hidden');$('end-screen').classList.remove('hidden');}requestAnimationFrame(loop);

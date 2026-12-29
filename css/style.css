@@ -167,3 +167,14 @@ body{min-height:100vh;min-height:100dvh;overflow:hidden}
  canvas{width:100%;height:100%;object-fit:fill}
  .end-screen{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
 }
+
+/* Tutorial inicial — preserva a identidade visual do jogo */
+.tutorial-screen{display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:14px 10px}
+.tutorial-card{position:relative;z-index:1;width:100%;max-width:460px;max-height:100%;overflow-y:auto;text-align:center;padding:20px 18px;background:linear-gradient(160deg,rgba(38,53,76,.97),rgba(25,35,55,.99));border:3px solid #82906b;box-shadow:6px 6px 0 #0c1422;border-radius:6px}
+.tutorial-card h1{font-size:clamp(25px,7vw,36px);margin:8px 0 14px}
+.tutorial-step{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 11px;margin:8px 0;background:rgba(233,223,191,.10);border:1px solid rgba(217,201,162,.38);border-radius:5px}
+.tutorial-icon{flex:none;width:34px;text-align:center;font-size:24px}
+.tutorial-step strong{display:block;color:#f4dca8;font-size:13px;margin-bottom:3px}
+.tutorial-step p{margin:0;color:#e0e5d4;font-size:11px;line-height:1.4}
+.tutorial-card .primary-button{margin-top:12px}
+@media(max-height:700px){.tutorial-screen{padding:6px}.tutorial-card{padding:12px 14px}.tutorial-card h1{margin:4px 0 8px}.tutorial-step{padding:7px 9px;margin:5px 0}.tutorial-card .tiny-note{margin:8px 0 0}}
